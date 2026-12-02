@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeloVibe | Bike Showroom Booking</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8f9fc 0%, #e9eef5 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeSlide 0.8s ease;
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #1a2639;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 i {
+      color: #e03a3a;
+      font-size: 2.4rem;
+      transform: rotate(-5deg);
+      transition: transform 0.2s;
+    }
+
+    .header h1:hover i {
+      transform: rotate(0deg) scale(1.1);
+    }
+
+    .header p {
+      color: #4a5b6e;
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      border-bottom: 2px solid rgba(224, 58, 58, 0.2);
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    /* Bike Grid */
+    .bike-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      width: 100%;
+      margin-bottom: 3rem;
+      padding: 0 0.5rem;
+    }
+
+    /* Bike Card */
+    .bike-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0, 20, 30, 0.15);
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      animation: cardPop 0.6s ease backwards;
+    }
+
+    .bike-card:nth-child(1) { animation-delay: 0.05s; }
+    .bike-card:nth-child(2) { animation-delay: 0.15s; }
+    .bike-card:nth-child(3) { animation-delay: 0.25s; }
+    .bike-card:nth-child(4) { animation-delay: 0.35s; }
+
+    .bike-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 30px 45px -12px rgba(224, 58, 58, 0.25), 0 10px 20px -8px rgba(0,0,0,0.15);
+      border-color: rgba(224, 58, 58, 0.3);
+    }
+
+    .bike-img {
+      height: 190px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .bike-card:hover .bike-img {
+      transform: scale(1.03);
+    }
+
+    .bike-info {
+      padding: 1.4rem 1.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .bike-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1a2639;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bike-name i {
+      color: #e03a3a;
+      font-size: 1.3rem;
+      opacity: 0.8;
+    }
+
+    .bike-type {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #8a9aab;
+      margin: 0.3rem 0 0.6rem;
+    }
+
+    .bike-cost {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e03a3a;
+      margin: 0.5rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bike-cost small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6b7a8d;
+      margin-left: 2px;
+    }
+
+    .bike-cost i {
+      font-size: 1.4rem;
+      color: #f5b342;
+    }
+
+    /* Book button */
+    .book-btn {
+      background: linear-gradient(115deg, #1e2b3a, #2c3e50);
+      border: none;
+      color: white;
+      padding: 0.9rem 1.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: auto;
+      box-shadow: 0 8px 18px -6px rgba(26, 38, 57, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .book-btn i {
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .book-btn:hover {
+      background: linear-gradient(115deg, #e03a3a, #c02a2a);
+      box-shadow: 0 12px 22px -8px #e03a3a;
+      transform: scale(1.02);
+    }
+
+    .book-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    /* Booking form section */
+    .booking-section {
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 780px;
+      border-radius: 38px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(26, 38, 57, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      margin-top: 0.5rem;
+      animation: fadeSlide 0.8s 0.2s ease backwards;
+    }
+
+    .booking-section h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1a2639;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.25rem;
+    }
+
+    .booking-section h2 i {
+      color: #e03a3a;
+      font-size: 1.9rem;
+    }
+
+    .booking-section p {
+      color: #4a5b6e;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+      border-left: 3px solid #e03a3a;
+      padding-left: 12px;
+    }
+
+    .booking-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      flex: 1 1 200px;
+      min-width: 160px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #3e4e60;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group label i {
+      color: #e03a3a;
+      margin-right: 6px;
+      width: 16px;
+    }
+
+    .form-group input, 
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      border: 1.5px solid #dbe2eb;
+      background: white;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      outline: none;
+      color: #1a2639;
+      font-weight: 500;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+      border-color: #e03a3a;
+      box-shadow: 0 0 0 4px rgba(224, 58, 58, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #99a9bb;
+      font-weight: 400;
+    }
+
+    .submit-btn {
+      background: #e03a3a;
+      border: none;
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px -8px #e03a3a;
+      flex: 0 0 auto;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .submit-btn i {
+      font-size: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: #b52b2b;
+      transform: scale(1.02);
+      box-shadow: 0 14px 24px -8px #b52b2b;
+    }
+
+    /* feedback toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e2b3a;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      z-index: 1000;
+      border-left: 6px solid #e03a3a;
+      font-size: 1rem;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast i {
+      color: #2ecc71;
+      font-size: 1.4rem;
+    }
+
+    /* Animations */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.95) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* responsive */
+    @media (max-width: 650px) {
+      .header h1 { font-size: 2rem; }
+      .bike-grid { gap: 1.5rem; }
+      .booking-section { padding: 1.8rem 1.5rem; }
+      .booking-section h2 { font-size: 1.6rem; }
+      .submit-btn { width: 100%; justify-content: center; }
+      .booking-form { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>
+      <i class="fas fa-motorcycle"></i> VeloVibe Showroom
+    </h1>
+    <p>Ride the future — book your machine today</p>
+  </div>
+
+  <!-- Bikes Grid -->
+  <div class="bike-grid" id="bikeGrid">
+    <!-- Dynamically rendered with JS, but we'll use static HTML for reliability + interactive fallback -->
+  </div>
+
+  <!-- Booking Section -->
+  <div class="booking-section">
+    <h2><i class="fas fa-calendar-check"></i> Book a test ride</h2>
+    <p>Select your dream bike & preferred date</p>
+
+    <form class="booking-form" id="bookingForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full name</label>
+        <input type="text" id="fullName" placeholder="Alex Rider" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="email" placeholder="alex@example.com" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-motorcycle"></i> Choose bike</label>
+        <select id="bikeSelect" required>
+          <option value="" disabled selected>— Select a bike —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-calendar-day"></i> Test ride date</label>
+        <input type="date" id="rideDate" required>
+      </div>
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-check-circle"></i> Book now
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Booking confirmed!</span>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- BIKE DATA ----------
+      const bikes = [
+        {
+          id: 'sv650',
+          name: 'Suzuki SV650',
+          type: 'Naked / Street',
+          cost: 7999,
+          img: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1200&auto=format&fit=crop&crop=entropy&cs=tinysrgb&h=600' // motorcycle closeup
+        },
+        {
+          id: 'nord720',
+          name: 'CFMoto 700CL-X',
+          type: 'Scrambler',
+          cost: 6799,
+          img: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=1200&auto=format&fit=crop&crop=entropy&cs=tinysrgb&h=600'
+        },
+        {
+          id: 'duke390',
+          name: 'KTM Duke 390',
+          type: 'Sport Naked',
+          cost: 5899,
+          img: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=1200&auto=format&fit=crop&crop=entropy&cs=tinysrgb&h=600'
+        },
+        {
+          id: 'tenere700',
+          name: 'Yamaha Ténéré 700',
+          type: 'Adventure',
+          cost: 10499,
+          img: 'https://images.unsplash.com/photo-1571646972789-8e6b7f4e7d2f?q=80&w=1200&auto=format&fit=crop&crop=entropy&cs=tinysrgb&h=600'
+        }
+      ];
+
+      // DOM elements
+      const bikeGrid = document.getElementById('bikeGrid');
+      const bikeSelect = document.getElementById('bikeSelect');
+      const bookingForm = document.getElementById('bookingForm');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // ---------- RENDER BIKE CARDS ----------
+      function renderBikes() {
+        bikeGrid.innerHTML = ''; 
+        bikes.forEach((bike, index) => {
+          const card = document.createElement('div');
+          card.className = 'bike-card';
+          card.style.animationDelay = `${index * 0.08}s`;
+
+          // image
+          const img = document.createElement('img');
+          img.src = bike.img;
+          img.alt = bike.name;
+          img.className = 'bike-img';
+          img.loading = 'lazy';
+          // fallback in case image doesn't load
+          img.onerror = function() {
+            this.src = 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1200&auto=format&fit=crop&crop=entropy&cs=tinysrgb&h=600'; // generic bike fallback
+          };
+
+          // info container
+          const info = document.createElement('div');
+          info.className = 'bike-info';
+
+          // name + icon
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'bike-name';
+          nameDiv.innerHTML = `${bike.name} <i class="fas fa-bolt"></i>`;
+
+          // type
+          const typeDiv = document.createElement('div');
+          typeDiv.className = 'bike-type';
+          typeDiv.textContent = bike.type;
+
+          // cost
+          const costDiv = document.createElement('div');
+          costDiv.className = 'bike-cost';
+          costDiv.innerHTML = `<i class="fas fa-tag"></i> $${bike.cost.toLocaleString()} <small>USD</small>`;
+
+          // book button
+          const bookBtn = document.createElement('button');
+          bookBtn.className = 'book-btn';
+          bookBtn.innerHTML = `Book test ride <i class="fas fa-arrow-right"></i>`;
+          bookBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // scroll to booking form and preselect the bike
+            document.querySelector('.booking-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            bikeSelect.value = bike.id;
+            // highlight effect
+            bikeSelect.style.borderColor = '#e03a3a';
+            bikeSelect.style.boxShadow = '0 0 0 4px rgba(224,58,58,0.2)';
+            setTimeout(() => {
+              bikeSelect.style.borderColor = '#dbe2eb';
+              bikeSelect.style.boxShadow = 'none';
+            }, 1200);
+          });
+
+          // assemble
+          info.appendChild(nameDiv);
+          info.appendChild(typeDiv);
+          info.appendChild(costDiv);
+          info.appendChild(bookBtn);
+          card.appendChild(img);
+          card.appendChild(info);
+          bikeGrid.appendChild(card);
+        });
+      }
+
+      // ---------- POPULATE SELECT DROPDOWN ----------
+      function populateSelect() {
+        // keep the placeholder option
+        bikeSelect.innerHTML = '<option value="" disabled selected>— Select a bike —</option>';
+        bikes.forEach(bike => {
+          const option = document.createElement('option');
+          option.value = bike.id;
+          option.textContent = `${bike.name}  |  $${bike.cost.toLocaleString()}`;
+          bikeSelect.appendChild(option);
+        });
+      }
+
+      // ---------- TOAST NOTIFICATION ----------
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3800);
+      }
+
+      // ---------- FORM SUBMIT (BOOKING) ----------
+      function handleBooking(e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const bikeId = bikeSelect.value;
+        const rideDate = document.getElementById('rideDate').value;
+
+        // basic validation
+        if (!fullName || !email || !bikeId || !rideDate) {
+          showToast('❌ Please fill all fields before booking.', false);
+          return;
+        }
+
+        // find bike name
+        const selectedBike = bikes.find(b => b.id === bikeId);
+        const bikeName = selectedBike ? selectedBike.name : 'your bike';
+
+        // simulate booking success (in real app you'd send to server)
+        showToast(`✅ ${fullName}, your ${bikeName} test ride is booked for ${rideDate}!`);
+
+        // optionally reset form (but keep bike select? we can reset all but that might be annoying)
+        // we'll keep the data but reset the date to empty, but better keep for demo
+        // bookingForm.reset(); // if we reset, bikeSelect loses value, but let's keep it because user may want to book again
+        // Instead, just clear name/email maybe? We'll clear fields except bike/date? 
+        // better: leave everything as is but maybe clear only date? 
+        // We'll just clear the form partially: name, email, date → reset but keep bike selection? 
+        // Actually for better UX, we'll just reset the date and keep the rest, but that's inconsistent.
+        // Simpler: do not reset; user can see their selection. Maybe clear the name/email? Let's not.
+        // We'll just clear the date to suggest next action, but bikeSelect remains.
+        document.getElementById('rideDate').value = '';
+        document.getElementById('fullName').value = '';
+        document.getElementById('email').value = '';
+        // Keep bikeSelect value, but set it to placeholder again? we can set to empty.
+        // But some users might expect to see selected bike. Let's keep it selected for clarity.
+        // bikeSelect.value = ''; // we'll keep it as is.
+      }
+
+      // ---------- INIT ----------
+      renderBikes();
+      populateSelect();
+
+      // Set min date for ride date (today + 1 day) - to prevent past dates
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const minDate = tomorrow.toISOString().split('T')[0];
+      document.getElementById('rideDate').min = minDate;
+
+      // attach submit handler
+      bookingForm.addEventListener('submit', handleBooking);
+
+      // pre-select first bike in dropdown as an option? no, placeholder is fine.
+
+      // Extra interaction: if someone clicks on a bike card (except button), preselect bike
+      // we already have button. but we can make whole card clickable? not needed.
+      // Let's make double-click on card also selects bike (fun)
+      bikeGrid.addEventListener('dblclick', (e) => {
+        const card = e.target.closest('.bike-card');
+        if (card) {
+          const bikeNameEl = card.querySelector('.bike-name');
+          if (bikeNameEl) {
+            const bikeNameText = bikeNameEl.textContent.replace('⚡', '').trim();
+            const matchedBike = bikes.find(b => b.name === bikeNameText);
+            if (matchedBike) {
+              bikeSelect.value = matchedBike.id;
+              document.querySelector('.booking-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+              showToast(`✨ ${matchedBike.name} selected!`);
+            }
+          }
+        }
+      });
+
+      // small toast for feedback (extended function signature)
+      // override showToast to support simple message
+      // (we already have showToast, but we'll extend via closure)
+      const originalShowToast = showToast;
+      showToast = function(msg, icon = true) {
+        toastMessage.textContent = msg;
+        const iconElem = toast.querySelector('i');
+        if (!icon) {
+          iconElem.className = 'fas fa-exclamation-circle';
+        } else {
+          iconElem.className = 'fas fa-check-circle';
+        }
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3800);
+      };
+      // reassign to window? not needed, we keep local.
+
+      // handle success / error messages inside handleBooking => uses showToast
+      // we also use showToast in dblclick, fine.
+    })();
+  </script>
+
+  <!-- Make sure the toast uses the updated showToast -->
+  <!-- The function is local to IIFE, works fine -->
+</body>
+</html>
